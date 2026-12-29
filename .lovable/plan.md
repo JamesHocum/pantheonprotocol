@@ -10,20 +10,18 @@ Approval of this plan is followed by the platform’s separate framework-upgrade
 
 An in-place migration necessarily replaces or removes obsolete framework entry files and changes dependencies. It cannot leave every source file untouched. Preserve functionality and data through inventories, backups, tests, and a reversible migration checkpoint rather than promising zero replacement or zero risk.
 
-## Current architecture confirmed by inspection
+## Inspected architecture
 
-| Area | Current implementation | Migration requirement |
-| --- | --- | --- |
-| Framework | React 18, Vite 5, React Router 6, Tailwind 3; TypeScript strict mode off | Address React 19, Tailwind 4, stricter types, and server rendering |
-| Routes | `/`, `/auth`, `/acquire`, `/acquire/brief`, `/acquire/admin`, catch-all | Preserve URLs, pages, navigation, and not-found behavior |
-| Dashboard | Nine tabs inside `/`: Chat, Academy, Classroom, Studio, News, Games, Voice, Profile, Settings | Preserve existing feature behavior, not replacement placeholder pages |
-| Providers | Query, router, auth, theme, demo tour, acquisition, tooltips | Preserve dependencies, ordering, and theme coverage for toasters |
-| Accounts | Lovable Cloud email/password sign-in, session restoration, profiles, avatar uploads | Keep existing identities, ownership, permissions, and storage |
-| Server code | Seven function entrypoints: chat, verification, image generation, SDXL, LoRA, web search, news | Classify actual callers and runtime requirements before moving handlers |
-| Local content | Acquisition package edits and neon settings use browser storage | Preserve keys and exports; browser-local content will not automatically sync to Android |
-| Offline web | Service worker, manifest, cached assets/API responses, browser WASM Qwen model | Existing worker assumes `/index.html`; requires deliberate cache cutover |
-| Android | Capacitor dependencies/config pointing at a hosted website; no Expo, mobile, or Android app directory found | Add a true native app separately, not a website wrapper |
-| Tests | No test script or test/spec source files found in the inspected listings | Establish focused web regression and native coverage |
+- Web: React 18, Vite 5, React Router 6, Tailwind 3; TypeScript strict mode off.
+- Routes: `/`, `/auth`, `/acquire`, `/acquire/brief`, `/acquire/admin`, and catch-all.
+- Dashboard: nine tabs inside `/`: Chat, Academy, Classroom, Studio, News, Games, Voice, Profile, Settings.
+- Providers: Query, router, auth, theme, demo tour, acquisition, and tooltips.
+- Accounts: Lovable Cloud email/password sign-in, session restoration, profiles, and avatar uploads.
+- Seven server function entrypoints: chat, verification, image generation, SDXL, LoRA, web search, and news.
+- Acquisition edits and neon settings use browser storage, not automatic cross-device synchronization.
+- Offline web: service worker, manifest, asset/API caches, browser WASM Qwen model; the worker assumes `/index.html`.
+- Capacitor dependencies/config reference a hosted website. No Expo, mobile, or Android app directory was found; this is not an existing native app.
+- No test script or test/spec source files were found in the inspected listings.
 
 The route configuration has no explicit protected-route wrapper around its pages. Preserve actual authentication behavior rather than assuming every page is protected. The roadmap still lists the selected classroom/role security task as open; this plan does not claim it is closed or include unrelated remediation.
 
@@ -121,13 +119,12 @@ Independent app builds do not mean independent backend deployments: the mobile A
 
 ## Main risks
 
-The highest risks are framework file replacement, authentication/provider regressions, server-rendering failures, Tailwind visual changes, stale offline caches, browser-local acquisition edits, shared live Cloud changes, and installed Android API compatibility. The steps above pair these risks with backups, preservation inventories, targeted tests, careful cache cutover, exports, no destructive data changes, and stable API contracts. Native offline AI, voice, Tor, and DOM tools require separate feasibility checks; web availability does not establish native support.
+Framework replacement, auth/provider regressions, server rendering, styling, stale caches, local acquisition edits, shared Cloud, and Android API compatibility need the safeguards above. Native offline AI, voice, Tor, and DOM tools require separate feasibility checks.
 
 ## Acceptance criteria
 
-1. Existing web URLs, identity, authentication behavior, and baseline features survive; any pending offline restoration is disclosed.
-2. The same Cloud accounts, owned records, storage, and permissions remain in use; no destructive data migration occurs.
-3. Web and native apps coexist with separate build/test paths.
-4. Android uses native screens and authenticated shared services, not a hosted-website wrapper.
-5. Testing artifacts are reported only after successful builds, with remaining device checks identified.
-6. No publishing, store submission, or unrelated security remediation occurs without appropriate approval.
+- Preserve web URLs, visual identity, authentication, baseline features, and Cloud accounts/data/permissions; disclose any pending offline restoration.
+- No destructive data migration. Web and native coexist with independent build/test paths.
+- Android uses native screens and authenticated shared services, not a website wrapper.
+- Report testing artifacts only after successful builds and identify remaining device checks.
+- No publishing, store submission, or unrelated security remediation without appropriate approval.
