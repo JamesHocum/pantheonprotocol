@@ -108,19 +108,12 @@ export const useClassrooms = () => {
 
   const joinClassroom = async (inviteCode: string) => {
     if (!user) return false
-    const { data: classroom, error: findErr } = await supabase
-      .from("classrooms")
-      .select("id, instructor_id")
-      .eq("invite_code", inviteCode.trim().toLowerCase())
-      .single()
-    if (findErr || !classroom) { toast.error("Invalid invite code"); return false }
-    if (classroom.instructor_id === user.id) { toast.error("You're the instructor of this classroom"); return false }
-
-    const { error } = await supabase
-      .from("classroom_members")
-      .insert({ classroom_id: classroom.id, user_id: user.id })
+    const { error } = await supabase.rpc("join_classroom_by_code", {
+      _invite_code: inviteCode.trim().toLowerCase(),
+    })
     if (error) {
       if (error.code === "23505") toast.error("Already enrolled")
+      else if (error.code === "22023") toast.error(error.message)
       else toast.error("Failed to join")
       return false
     }

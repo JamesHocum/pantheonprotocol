@@ -687,6 +687,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      current_user_classroom_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      current_user_is_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -701,6 +709,10 @@ export type Database = {
       is_classroom_member: {
         Args: { _classroom_id: string; _user_id: string }
         Returns: boolean
+      }
+      join_classroom_by_code: {
+        Args: { _invite_code: string }
+        Returns: string
       }
     }
     Enums: {
